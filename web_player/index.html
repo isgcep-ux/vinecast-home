@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VineCast Ev Ağı - Web Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">V</div>
+        <div>
+          <h1>VineCast Ev Ağı</h1>
+          <p id="subtitle">LG webOS / Tarayıcı uyumlu oynatıcı</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="btn-refresh" tabindex="0">Yenile</button>
+        <button class="btn primary" id="btn-source" tabindex="0">Kaynak Ekle</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="player-panel">
+        <div class="video-wrap">
+          <video id="video" controls playsinline></video>
+          <div id="player-empty" class="player-empty">
+            <div class="big">Kanal seçin</div>
+            <div class="muted">Soldan bir kanal seçin veya M3U URL ekleyin</div>
+          </div>
+        </div>
+        <div class="now">
+          <div>
+            <div class="label">Şimdi oynatılıyor</div>
+            <div id="now-name" class="now-name">-</div>
+          </div>
+          <div id="now-group" class="pill">-</div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="panel">
+          <div class="panel-title">Kategoriler</div>
+          <div id="groups" class="groups"></div>
+        </div>
+        <div class="panel list-panel">
+          <div class="panel-title-row">
+            <div class="panel-title">Kanallar</div>
+            <div id="count" class="muted"></div>
+          </div>
+          <div id="channels" class="channels"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-title">M3U Kaynağı Ekle</div>
+      <p class="muted">M3U URL yapıştırın. URL bu cihazda kaydedilir. Telefonla QR okutarak aynı URL'yi diğer cihazlara da verebilirsiniz.</p>
+      <label class="field-label">Liste adı</label>
+      <input id="name-input" class="input" placeholder="Ev Listem" />
+      <label class="field-label">M3U URL</label>
+      <input id="url-input" class="input" placeholder="https://ornek.com/liste.m3u" />
+      <div id="msg" class="msg"></div>
+      <div class="modal-actions">
+        <button class="btn" id="btn-close" tabindex="0">Kapat</button>
+        <button class="btn primary" id="btn-save" tabindex="0">Kaydet ve Yükle</button>
+      </div>
+      <div class="qr-area">
+        <div>
+          <div class="field-label">Bu kaynağı paylaş (QR)</div>
+          <div class="muted small">QR, aşağıdaki URL alanındaki değeri kodlar.</div>
+        </div>
+        <div id="qrcode" class="qrcode"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
