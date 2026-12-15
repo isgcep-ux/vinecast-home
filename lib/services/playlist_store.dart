@@ -8,15 +8,24 @@ class PlaylistStore {
   static const _kUrl = 'playlist_url';
   static const _kCache = 'playlist_cache';
   static const _kName = 'playlist_name';
+  static const defaultUrl =
+      'https://iptv3.tjurkx.com/get.php?username=ozbgb7i82&password=MCh9Pxmf&type=m3u_plus';
+  static const defaultName = 'Ev IPTV';
 
   Future<String?> getSavedUrl() async {
     final p = await SharedPreferences.getInstance();
-    return p.getString(_kUrl);
+    final v = p.getString(_kUrl);
+    if (v == null || v.isEmpty) {
+      await p.setString(_kUrl, defaultUrl);
+      await p.setString(_kName, defaultName);
+      return defaultUrl;
+    }
+    return v;
   }
 
   Future<String> getSavedName() async {
     final p = await SharedPreferences.getInstance();
-    return p.getString(_kName) ?? 'VineCast Ev Ağı';
+    return p.getString(_kName) ?? defaultName;
   }
 
   Future<void> saveSource({required String url, String name = 'Listem'}) async {
@@ -27,8 +36,12 @@ class PlaylistStore {
 
   Future<List<Channel>> loadChannels({bool forceRefresh = false}) async {
     final p = await SharedPreferences.getInstance();
-    final url = p.getString(_kUrl);
-    if (url == null || url.isEmpty) return _demoChannels();
+    var url = p.getString(_kUrl);
+    if (url == null || url.isEmpty) {
+      url = defaultUrl;
+      await p.setString(_kUrl, defaultUrl);
+      await p.setString(_kName, defaultName);
+    }
 
     if (!forceRefresh) {
       final cached = p.getString(_kCache);

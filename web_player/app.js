@@ -174,7 +174,17 @@
     }
   }
 
+  function getParam(k) {
+    try { return new URLSearchParams(window.location.search).get(k); } catch (e) { return null; }
+  }
+
   function loadFromSource(force) {
+    var paramUrl = getParam('source') || getParam('url');
+    var paramName = getParam('name');
+    if (paramUrl) {
+      setStored(STORAGE_URL, paramUrl);
+      if (paramName) setStored(STORAGE_NAME, paramName);
+    }
     var url = getStored(STORAGE_URL);
     var name = getStored(STORAGE_NAME) || 'VineCast Ev Ağı';
     subtitle.textContent = name + ' • LG webOS / Tarayıcı uyumlu';
