@@ -8,9 +8,9 @@ class PlaylistStore {
   static const _kUrl = 'playlist_url';
   static const _kCache = 'playlist_cache';
   static const _kName = 'playlist_name';
-  static const defaultUrl =
-      'https://iptv3.tjurkx.com/get.php?username=ozbgb7i82&password=MCh9Pxmf&type=m3u_plus';
-  static const defaultName = 'Ev IPTV';
+  // Varsayilan kaynak: kullanici kendi M3U URL'sini Kaynak Ekle ekranindan girer.
+  static const defaultUrl = '';
+  static const defaultName = 'VineCast Ev Ağı';
 
   Future<String?> getSavedUrl() async {
     final p = await SharedPreferences.getInstance();
@@ -38,6 +38,7 @@ class PlaylistStore {
     final p = await SharedPreferences.getInstance();
     var url = p.getString(_kUrl);
     if (url == null || url.isEmpty) {
+      if (defaultUrl.isEmpty) return _demoChannels();
       url = defaultUrl;
       await p.setString(_kUrl, defaultUrl);
       await p.setString(_kName, defaultName);
