@@ -22,6 +22,7 @@
         </div>
       </div>
       <div class="top-actions">
+        <button class="btn" id="btn-fav-view" tabindex="0">Favoriler</button>
         <button class="btn" id="btn-refresh" tabindex="0">Yenile</button>
         <button class="btn primary" id="btn-source" tabindex="0">Kaynak Ekle</button>
       </div>
@@ -55,6 +56,7 @@
             <div class="panel-title">Kanallar</div>
             <div id="count" class="muted"></div>
           </div>
+          <input id="search" class="input search" placeholder="Kanal ara..." />
           <div id="channels" class="channels"></div>
         </div>
       </aside>
@@ -73,6 +75,10 @@
       <div class="modal-actions">
         <button class="btn" id="btn-close" tabindex="0">Kapat</button>
         <button class="btn primary" id="btn-save" tabindex="0">Kaydet ve Yükle</button>
+      </div>
+      <div class="sources-block">
+        <div class="panel-title-row"><div class="field-label">Kayıtlı Kaynaklar</div><div class="muted small">Kalıcı liste</div></div>
+        <div id="sources-list" class="sources-list"></div>
       </div>
       <div class="qr-area">
         <div>
